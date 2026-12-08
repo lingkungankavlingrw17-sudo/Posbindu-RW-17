@@ -1,0 +1,6 @@
+{
+  "name": "Posbindu RW 17",
+  "description": "Aplikasi skrining kesehatan Posbindu PTM RW 17 (Rukun · Damai · Sejahtera): login kader, input tensi, gula darah, asam urat, kolesterol, antropometri, kartu QR warga, absensi kehadiran, dan laporan bulanan otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "Warga": {
+      "title": "Warga",
+      "description": "Data identitas warga peserta Posbindu RW 17",
+      "type": "object",
+      "properties": {
+        "nik": { "type": "string", "description": "Nomor Induk Kependudukan 16 digit" },
+        "nama": { "type": "string", "description": "Nama lengkap warga" },
+        "usia": { "type": "integer", "description": "Usia warga dalam tahun" },
+        "jenisKelamin": { "type": "string", "enum": ["L", "P"], "description": "Jenis kelamin Laki-laki / Perempuan" },
+        "alamat": { "type": "string", "description": "Alamat tempat tinggal RT/RW" },
+        "noHp": { "type": "string", "description": "Nomor HP atau WhatsApp" },
+        "golonganDarah": { "type": "string", "description": "Golongan darah (A, B, AB, O)" },
+        "riwayatKeluargaPtm": { "type": "string", "description": "Riwayat penyakit tidak menular keluarga" },
+        "merokok": { "type": "boolean", "description": "Status perokok aktif" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp pembaruan terakhir" }
+      },
+      "required": ["nik", "nama", "usia", "jenisKelamin"]
+    },
+    "Kehadiran": {
+      "title": "Kehadiran",
+      "description": "Data absensi dan antrean skrining warga Posbindu",
+      "type": "object",
+      "properties": {
+        "tanggal": { "type": "string", "description": "Tanggal absensi (YYYY-MM-DD)" },
+        "jamHadir": { "type": "string", "description": "Jam kehadiran (HH:mm)" },
+        "nomorAntrean": { "type": "integer", "description": "Nomor antrean urut" },
+        "nik": { "type": "string", "description": "NIK warga yang hadir" },
+        "namaWarga": { "type": "string", "description": "Nama warga yang hadir" },
+        "usia": { "type": "integer", "description": "Usia warga saat hadir" },
+        "jenisKelamin": { "type": "string", "description": "Jenis kelamin" },
+        "statusPemeriksaan": { "type": "string", "enum": ["MENUNGGU", "SELESAI"], "description": "Status proses skrining" },
+        "pemeriksaanId": { "type": "string", "description": "ID hasil pemeriksaan jika selesai" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp pembaruan terakhir" }
+      },
+      "required": ["tanggal", "jamHadir", "nomorAntrean", "nik", "namaWarga", "statusPemeriksaan"]
+    },
+    "Pemeriksaan": {
+      "title": "Pemeriksaan",
+      "description": "Hasil skrining kesehatan PTM warga Posbindu",
+      "type": "object",
+      "properties": {
+        "nik": { "type": "string", "description": "NIK warga yang diperiksa" },
+        "namaWarga": { "type": "string", "description": "Nama warga yang diperiksa" },
+        "usia": { "type": "integer", "description": "Usia saat diperiksa" },
+        "jenisKelamin": { "type": "string", "description": "Jenis kelamin" },
+        "tanggal": { "type": "string", "description": "Tanggal pemeriksaan (YYYY-MM-DD)" },
+        "waktu": { "type": "string", "description": "Waktu pemeriksaan (HH:mm)" },
+        "bulanTahun": { "type": "string", "description": "Periode bulan (YYYY-MM)" },
+        "beratBadan": { "type": "number", "description": "Berat badan (kg)" },
+        "tinggiBadan": { "type": "number", "description": "Tinggi badan (cm)" },
+        "imt": { "type": "number", "description": "Indeks Massa Tubuh (kg/m2)" },
+        "kategoriImt": { "type": "string", "description": "Kategori status gizi IMT" },
+        "lingkarPinggang": { "type": "number", "description": "Lingkar pinggang (cm)" },
+        "isObesitasSentral": { "type": "boolean", "description": "Status obesitas sentral" },
+        "sistolik": { "type": "integer", "description": "Tekanan darah sistolik (mmHg)" },
+        "diastolik": { "type": "integer", "description": "Tekanan darah diastolik (mmHg)" },
+        "kategoriTensi": { "type": "string", "description": "Klasifikasi tekanan darah" },
+        "gulaDarah": { "type": "integer", "description": "Kadar gula darah (mg/dL)" },
+        "jenisGulaDarah": { "type": "string", "description": "Jenis tes gula (GDS / GDP)" },
+        "kategoriGula": { "type": "string", "description": "Klasifikasi gula darah" },
+        "kolesterol": { "type": "integer", "description": "Kadar kolesterol total (mg/dL)" },
+        "kategoriKolesterol": { "type": "string", "description": "Klasifikasi kolesterol" },
+        "asamUrat": { "type": "number", "description": "Kadar asam urat (mg/dL)" },
+        "kategoriAsamUrat": { "type": "string", "description": "Klasifikasi asam urat" },
+        "merokok": { "type": "boolean", "description": "Perokok aktif" },
+        "kurangAktivitasFisik": { "type": "boolean", "description": "Kurang gerak <150 menit/minggu" },
+        "kurangSayurBuah": { "type": "boolean", "description": "Konsumsi sayur & buah kurang" },
+        "konsumsiAlkohol": { "type": "boolean", "description": "Konsumsi alkohol" },
+        "catatanEdukasi": { "type": "string", "description": "Saran edukasi & konseling CERDIK" },
+        "rujukPuskesmas": { "type": "boolean", "description": "Indikasi rujukan ke Puskesmas" },
+        "alasanRujukan": { "type": "string", "description": "Alasan rujukan medis" },
+        "namaPemeriksa": { "type": "string", "description": "Nama petugas pemeriksa" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp pembaruan" }
+      },
+      "required": ["nik", "namaWarga", "tanggal", "bulanTahun"]
+    },
+    "Kader": {
+      "title": "Kader",
+      "description": "Akun login petugas kader Posbindu RW 17",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Username akun" },
+        "password": { "type": "string", "description": "Password akun" },
+        "nama": { "type": "string", "description": "Nama lengkap kader" },
+        "peran": { "type": "string", "description": "Tugas meja atau jabatan kader" },
+        "namaPosbindu": { "type": "string", "description": "Nama posbindu" },
+        "wilayahPuskesmas": { "type": "string", "description": "Wilayah pembina puskesmas" },
+        "noHp": { "type": "string", "description": "Nomor HP atau WA" }
+      },
+      "required": ["username", "nama", "peran"]
+    }
+  },
+  "firestore": {
+    "/warga/{nik}": {
+      "schema": { "$ref": "#/entities/Warga" },
+      "description": "Koleksi data warga Posbindu RW 17"
+    },
+    "/kehadiran/{id}": {
+      "schema": { "$ref": "#/entities/Kehadiran" },
+      "description": "Koleksi absensi harian dan antrean skrining"
+    },
+    "/pemeriksaan/{id}": {
+      "schema": { "$ref": "#/entities/Pemeriksaan" },
+      "description": "Koleksi rekaman skrining kesehatan Posbindu"
+    },
+    "/kader/{username}": {
+      "schema": { "$ref": "#/entities/Kader" },
+      "description": "Koleksi data profil dan akun kader"
+    }
+  }
+}
